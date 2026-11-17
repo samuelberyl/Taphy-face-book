@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaphyBook 📘</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Helvetica,Arial,sans-serif}
+body{background:#18191a;color:#e4e6eb}
+a{color:#e4e6eb;text-decoration:none}
+/* HEADER - Like Facebook */
+header{background:#242526;border-bottom:1px solid #3a3b3c;padding:8px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
+.logo{width:40px;height:40px;background:#1877f2;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;color:white;cursor:pointer}
+.search{flex:1;max-width:280px;background:#3a3b3c;border-radius:20px;padding:9px 14px;display:flex;gap:8px;color:#b0b3b8;font-size:15px}
+.search input{background:none;border:none;outline:none;color:white;width:100%;font-size:15px}
+.nav-center{flex:1;display:flex;justify-content:center;gap:5px;max-width:600px}
+.nav-center div{flex:1;text-align:center;padding:10px;border-radius:8px;font-size:26px;cursor:pointer;position:relative}
+.nav-center div.active{color:#1877f2;border-bottom:3px solid #1877f2;border-radius:0}
+.nav-center div:hover{background:#3a3b3c}
+.nav-center div .notif{position:absolute;top:2px;right:22%;background:#e41e3f;color:white;font-size:11px;padding:2px 6px;border-radius:20px}
+.nav-right{display:flex;gap:8px;align-items:center}
+.icon-btn{width:40px;height:40px;background:#3a3b3c;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;position:relative}
+.icon-btn .badge{position:absolute;top:-4px;right:-4px;background:#e41e3f;color:white;font-size:11px;padding:2px 6px;border-radius:20px}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ffcc00,#00a651);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+/* LAYOUT */
+.main{display:flex;max-width:1400px;margin:auto;gap:10px;padding:10px}
+.left{width:280px;padding:10px;position:sticky;top:60px;height:fit-content}
+.left-item{display:flex;gap:10px;align-items:center;padding:9px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:500}
+.left-item:hover{background:#3a3b3c}
+.left-item .ico{width:36px;height:36px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-size:18px}
+.feed{flex:1;max-width:600px;margin:auto}
+.right{width:300px;padding:10px;position:sticky;top:60px;height:fit-content}
+.card{background:#242526;border-radius:10px;padding:14px;margin-bottom:12px}
+/* STORIES */
+.stories{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.story{flex:1;min-width:110px;height:190px;border-radius:10px;position:relative;overflow:hidden;cursor:pointer;background:#333;display:flex;align-items:center;justify-content:center;font-size:50px}
+.story .story-ava{position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:50%;border:3px solid #1877f2;background:#555;display:flex;align-items:center;justify-content:center;font-size:18px}
+.story .story-name{position:absolute;bottom:8px;left:8px;font-size:13px;font-weight:600;text-shadow:1px 1px 2px black}
+.story.create{background:#242526;flex-direction:column;justify-content:flex-start}
+.story.create .top-img{height:140px;width:100%;background:linear-gradient(135deg,#ffcc00,#00a651);display:flex;align-items:center;justify-content:center;font-size:60px}
+.story.create .plus{width:36px;height:36px;background:#1877f2;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;margin-top:-18px;border:4px solid #242526}
+/* CREATE POST */
+.create-post{display:flex;gap:10px;align-items:center}
+.create-post input{flex:1;background:#3a3b3c;border:none;padding:11px 14px;border-radius:20px;color:white;outline:none;font-size:15px;cursor:pointer}
+.create-actions{display:flex;justify-content:space-around;border-top:1px solid #3a3b3c;margin-top:12px;padding-top:10px}
+.create-actions div{cursor:pointer;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500}
+.create-actions div:hover{background:#3a3b3c}
+/* POST */
+.post{padding:0}
+.post-head{display:flex;gap:10px;align-items:center;padding:12px 14px 0}
+.post-head .ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(45deg,#feda75,#d62976);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+.post-head b{font-size:15px}
+.post-head small{color:#b0b3b8;display:block;font-size:13px}
+.post-head .more{margin-left:auto;font-size:20px;cursor:pointer}
+.post-text{padding:10px 14px;font-size:15px;line-height:1.5}
+.post-img{width:100%;aspect-ratio:1/1;background:#333;display:flex;align-items:center;justify-content:center;font-size:120px;cursor:pointer;position:relative}
+.post-stats{display:flex;justify-content:space-between;padding:10px 14px;color:#b0b3b8;font-size:14px;border-bottom:1px solid #3a3b3c}
+.post-actions{display:flex;justify-content:space-around;padding:6px}
+.post-actions button{flex:1;background:none;border:none;color:#b0b3b8;padding:8px;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.post-actions button:hover{background:#3a3b3c}
+.post-actions button.liked{color:#1877f2}
+.comments{padding:0 14px 12px}
+.comment{display:flex;gap:8px;margin:8px 0;align-items:flex-start}
+.comment .c-ava{width:32px;height:32px;border-radius:50%;background:#555;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.comment .c-box{background:#3a3b3c;padding:8px 12px;border-radius:16px;font-size:14px;line-height:1.4}
+.add-comment{display:flex;gap:8px;margin-top:10px;align-items:center}
+.add-comment input{flex:1;background:#3a3b3c;border:none;padding:9px 12px;border-radius:20px;color:white;outline:none}
+.add-comment button{background:none;border:none;color:#1877f2;font-weight:700;cursor:pointer}
+.right h3{font-size:17px;margin-bottom:10px}
+.friend{display:flex;gap:10px;align-items:center;padding:8px 0}
+.friend .ava{width:36px;height:36px;border-radius:50%;background:#444;display:flex;align-items:center;justify-content:center;font-size:18px;position:relative}
+.friend .ava .online{position:absolute;bottom:0;right:0;width:10px;height:10px;background:#31a24c;border-radius:50%;border:2px solid #242526}
+.friend button{margin-left:auto;background:#1877f2;color:white;border:none;padding:6px 12px;border-radius:6px;font-weight:600;cursor:pointer;font-size:13px}
+.friend button.added{background:#3a3b3c;color:#b0b3b8}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:99;justify-content:center;align-items:flex-start;padding:20px}
+.modalBox{background:#242526;padding:18px;border-radius:12px;max-width:500px;width:100%;margin-top:40px}
+.modalBox input,.modalBox textarea,.modalBox select{width:100%;padding:11px;border-radius:8px;border:1px solid #3a3b3c;background:#3a3b3c;color:white;margin:8px 0;outline:none}
+.modalBox button{padding:10px 18px;border-radius:8px;border:none;font-weight:700;cursor:pointer;margin:6px}
+@media(max-width:900px){.left,.right{display:none}.nav-center{display:none}.search{max-width:180px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">f</div>
+<div class="search">🔍 <input type="text" placeholder="Search TaphyBook" id="searchInput" oninput="searchPosts()"></div>
+<div class="nav-center">
+<div class="active">🏠</div>
+<div onclick="alert('Watch: Videos from Homabay! 🎬')">📺</div>
+<div onclick="alert('Marketplace: Buy & Sell in Homabay! 🛒')">🛒</div>
+<div onclick="alert('Groups: Homabay FC, Taphy Coders! 👥')">👥<span class="notif">5</span></div>
+<div onclick="alert('Gaming: Play Taphy Super Game! 🎮')">🎮</div>
+</div>
+<div class="nav-right">
+<div class="icon-btn" onclick="openCreate()">➕</div>
+<div class="icon-btn" onclick="alert('Messenger: 3 new messages! 💬')">💬<span class="badge">3</span></div>
+<div class="icon-btn" onclick="showNotifications()">🔔<span class="badge" id="notifBadge">9</span></div>
+<div class="avatar" onclick="showProfile()">👨‍💻</div>
+</div>
+</header>
+
+<div class="main">
+<!-- LEFT -->
+<div class="left">
+<div class="left-item" onclick="showProfile()"><span class="ico">👨‍💻</span> Taphy Samson</div>
+<div class="left-item" onclick="alert('Friends: 1,240 friends')"><span class="ico">👥</span> Friends</div>
+<div class="left-item" onclick="alert('Memories: 1 year ago today!')"><span class="ico">🕐</span> Memories</div>
+<div class="left-item" onclick="alert('Saved: 12 saved posts')"><span class="ico">🔖</span> Saved</div>
+<div class="left-item" onclick="alert('Groups: Homabay FC Fans')"><span class="ico">👥</span> Groups</div>
+<div class="left-item" onclick="alert('Marketplace: Bedsitter 6K in Homabay!')"><span class="ico">🛒</span> Marketplace</div>
+<div class="left-item" onclick="alert('Feeds: For You, Friends, Groups')"><span class="ico">📰</span> Feeds</div>
+<div class="left-item" onclick="alert('Events: Football Match Friday!')"><span class="ico">📅</span> Events</div>
+<div class="left-item" onclick="alert('Gaming: Taphy Super Game!')"><span class="ico">🎮</span> Gaming</div>
+<div style="margin-top:12px;color:#b0b3b8;font-size:12px;line-height:1.6">Privacy • Terms • Advertising • Ad choices • Cookies • More • Taphy © 2026</div>
+</div>
+
+<!-- FEED -->
+<div class="feed">
+<!-- STORIES -->
+<div class="card">
+<div class="stories" id="stories"></div>
+</div>
+
+<!-- CREATE -->
+<div class="card">
+<div class="create-post">
+<div class="avatar">👨‍💻</div>
+<input type="text" placeholder="What's on your mind, Taphy?" onclick="openCreate()" readonly>
+</div>
+<div class="create-actions">
+<div onclick="openCreate()">🎥 Live Video</div>
+<div onclick="openCreate()">🖼️ Photo/Video</div>
+<div onclick="openCreate()">😊 Feeling/Activity</div>
+</div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px 8px">
+<h3>Posts - <span id="postCount">4</span></h3>
+<button style="background:#1877f2;color:white;border:none;padding:8px 16px;border-radius:8px;font-weight:600;cursor:pointer" onclick="openCreate()">+ Create Post</button>
+</div>
+
+<div id="feed"></div>
+
+<div style="text-align:center;padding:20px;color:#b0b3b8">You're all caught up! 🎉<br>Follow more friends to see more posts.</div>
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+<div class="card">
+<h3>Sponsored</h3>
+<p style="font-size:14px;line-height:1.6">🏠 <b>Taphy Homes</b><br>2 Bedroom in Homabay Town - 15K/month! Book viewing now!</p>
+<p style="font-size:14px;line-height:1.6;margin-top:10px">🍔 <b>Homabay Eats</b><br>Fresh Tilapia + Ugali - Order Now!</p>
+</div>
+<div class="card">
+<h3>Friend Requests <span style="color:#1877f2;font-size:14px;float:right">See All</span></h3>
+<div id="friendRequests"></div>
+</div>
+<div class="card">
+<h3>Contacts - <span style="color:#31a24c">●</span> Online</h3>
+<div id="contacts"></div>
+</div>
+<div class="card">
+<h3>🎂 Birthdays</h3>
+<p style="font-size:14px">🎉 <b>Mary Akinyi</b> and <b>2 others</b> have birthdays today!</p>
+<button style="background:#3a3b3c;color:white;border:none;padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;margin-top:8px;width:100%" onclick="alert('Happy Birthday Mary! 🎂🎉')">Say Happy Birthday 🎂</button>
+</div>
+</div>
+</div>
+
+<!-- CREATE MODAL -->
+<div class="modal" id="createModal">
+<div class="modalBox">
+<h2 style="text-align:center">Create Post</h2>
+<div style="display:flex;gap:10px;align-items:center;margin:12px 0"><div class="avatar">👨‍💻</div><div><b>Taphy Samson</b><br><small style="color:#b0b3b8">🌍 Public • Homabay</small></div></div>
+<textarea id="newPostText" placeholder="What's on your mind, Taphy?" rows="3"></textarea>
+<select id="newPostEmoji"><option>🏖️ Lake / Beach</option><option>⚽ Football</option><option>🍔 Food</option><option>🎧 Music</option><option>🏠 House</option><option>👨‍💻 Coding</option><option>🎓 School</option><option>🌅 Sunset</option></select>
+<input type="text" id="newPostFeeling" placeholder="Feeling? e.g. Happy, Blessed">
+<div style="text-align:center">
+<button style="background:#1877f2;color:white;width:100%;padding:12px" onclick="createPost()">Post</button>
+<button style="background:#3a3b3c;color:white" onclick="closeCreate()">Cancel</button>
+</div>
+<p id="createResult" style="color:#31a24c;font-weight:bold;text-align:center;margin-top:8px"></p>
+</div>
+</div>
+
+<script>
+let posts=[
+{user:'Taphy Samson',ava:'👨‍💻',time:'2h • 🌍',text:'Homabay FC wins the cup! 🏆⚽ What a game! Thank you to all fans who came to support! This is for Homabay! ❤️',emoji:'🏆⚽',likes:1240,liked:false,love:320,comments:[{user:'Mary Akinyi',ava:'👩‍🎓',text:'Congrats! Best team! 🎉'},{user:'Brian Ochieng',ava:'⚽',text:'We did it! 🔥'}]},
+{user:'Mary Akinyi',ava:'👩‍🎓',time:'4h • 🌍',text:'Sunset at Lake Victoria is so beautiful! 🌅 Homabay is paradise. Who wants to come for a picnic this weekend?',emoji:'🌅',likes:892,liked:false,love:210,comments:[{user:'Taphy Samson',ava:'👨‍💻',text:'Wow! So beautiful! 😍'}]},
+{user:'DJ Taphy',ava:'🎧',time:'6h • 🌍',text:'New mix out now! Amapiano + Gengetone 🔥🎶 Link in comments! Drop a 🔥 if you love it!',emoji:'🎧🎶',likes:2100,liked:false,love:890,comments:[{user:'Brian Ochieng',ava:'⚽',text:'Fire! 🔥🔥 On repeat!'}]},
+{user:'Homabay Eats',ava:'🍔',time:'1d • 🌍',text:'Fresh Tilapia from Lake Victoria! 🐟 + Ugali = Heaven! Order now - Delivery in Homabay Town!',emoji:'🐟',likes:678,liked:false,love:150,comments:[{user:'Taphy Samson',ava:'👨‍💻',text:'Delicious! I want some! 😋'}]},
+];
+let storiesData=[
+{name:'Create Story',emoji:'👨‍💻',mine:true},
+{name:'Mary Akinyi',emoji:'👩‍🎓'},
+{name:'Brian Ochieng',emoji:'⚽'},
+{name:'DJ Taphy',emoji:'🎧'},
+{name:'Kevin O',emoji:'🏍️'},
+];
+let friendReq=[
+{name:'Kevin Ochieng',ava:'🏍️',mutual:'12 mutual friends'},
+{name:'Sarah K',ava:'🌸',mutual:'8 mutual friends'},
+{name:'Otieno J',ava:'👨‍🏫',mutual:'5 mutual friends'},
+];
+let contactsList=[
+{name:'Mary Akinyi',ava:'👩‍🎓',online:true},
+{name:'Brian Ochieng',ava:'⚽',online:true},
+{name:'DJ Taphy',ava:'🎧',online:true},
+{name:'Kevin O',ava:'🏍️',online:false},
+{name:'Sarah K',ava:'🌸',online:true},
+];
+
+function render(){
+  document.getElementById('postCount').innerText=posts.length;
+  // Stories
+  let sHtml='';
+  storiesData.forEach(s=>{
+    if(s.mine){
+      sHtml+='<div class="story create" onclick="openCreate()"><div class="top-img">👨‍💻</div><div class="plus">+</div><div style="padding:8px;font-size:13px;font-weight:600;text-align:center">Create Story</div></div>';
+    } else {
+      sHtml+='<div class="story" onclick="alert(\'Story by '+s.name+': New story from Homabay! ❤️\')"><span style="font-size:60px">'+s.emoji+'</span><div class="story-ava">'+s.emoji+'</div><div class="story-name">'+s.name+'</div></div>';
+    }
+  });
+  document.getElementById('stories').innerHTML=sHtml;
+
+  // Feed
+  let html='';
+  posts.forEach((p,i)=>{
+    html+='<div class="card post"><div class="post-head"><div class="ava">'+p.ava+'</div><div><b>'+p.user+'</b><small>'+p.time+'</small></div><div class="more" onclick="alert(\'Post options: Save, Hide, Report\')">•••</div></div><div class="post-text">'+p.text+'</div><div class="post-img" ondblclick="likePost('+i+')"><span>'+p.emoji+'</span></div><div class="post-stats"><span>👍❤️ '+ (p.likes+p.love).toLocaleString()+'</span><span>'+p.comments.length+' comments • 45 shares</span></div><div class="post-actions"><button class="'+(p.liked?'liked':'')+'" onclick="likePost('+i+')">👍 '+(p.liked?'Liked':'Like')+'</button><button onclick="focusComment('+i+')">💬 Comment</button><button onclick="sharePost(\''+p.user+'\')">↗️ Share</button></div><div class="comments">'+p.comments.map(c=>'<div class="comment"><div class="c-ava">'+c.ava+'</div><div class="c-box"><b>'+c.user+'</b><br>'+c.text+'</div></div>').join('')+'<div class="add-comment"><div class="avatar" style="width:32px;height:32px;font-size:16px">👨‍💻</div><input type="text" id="comment'+i+'" placeholder="Write a comment..."><button onclick="addComment('+i+')">Post</button></div></div></div>';
+  });
+  document.getElementById('feed').innerHTML=html;
+
+  // Friend requests
+  let frHtml='';
+  friendReq.forEach((f,i)=>{
+    frHtml+='<div class="friend"><div class="ava">'+f.ava+'</div><div><b style="font-size:14px">'+f.name+'</b><br><span style="color:#b0b3b8;font-size:12px">'+f.mutual+'</span><div style="margin-top:6px"><button onclick="acceptFriend(this)">Confirm</button> <button style="background:#3a3b3c;color:white" onclick="this.parentElement.parentElement.parentElement.remove()">Delete</button></div></div></div>';
+  });
+  document.getElementById('friendRequests').innerHTML=frHtml;
+
+  // Contacts
+  let cHtml='';
+  contactsList.forEach(c=>{
+    cHtml+='<div class="friend" onclick="alert(\'Chat with '+c.name+' - Opening Messenger! 💬\')"><div class="ava">'+c.ava+(c.online?'<span class="online"></span>':'')+'</div><span style="font-size:14px">'+c.name+'</span><span style="margin-left:auto;color:#31a24c;font-size:12px">'+(c.online?'● Active':'○ Offline')+'</span></div>';
+  });
+  document.getElementById('contacts').innerHTML=cHtml;
+}
+function likePost(i){
+  let p=posts[i];
+  if(!p.liked){ p.likes++; p.liked=true; } else { p.likes--; p.liked=false; }
+  render();
+}
+function focusComment(i){ document.getElementById('comment'+i).focus(); }
+function addComment(i){
+  let inp=document.getElementById('comment'+i);
+  if(!inp.value){ alert('Write a comment first!'); return; }
+  posts[i].comments.push({user:'Taphy Samson',ava:'👨‍💻',text:inp.value});
+  render();
+}
+function sharePost(user){ alert('Post shared! Your friends will see '+user+' post! ↗️'); }
+function acceptFriend(btn){ btn.innerText='✓ Friends'; btn.style.background='#3a3b3c'; btn.style.color='#b0b3b8'; }
+function searchPosts(){
+  let q=document.getElementById('searchInput').value.toLowerCase();
+  if(!q){ render(); return; }
+  let filtered=posts.filter(p=>p.user.toLowerCase().includes(q)||p.text.toLowerCase().includes(q));
+  // Simple filter display - reuse render but temporarily
+  let old=posts; posts=filtered; render(); posts=old;
+  if(filtered.length==0) document.getElementById('feed').innerHTML='<p style="text-align:center;color:#b0b3b8;padding:20px">No posts found for "'+q+'"</p>';
+}
+function openCreate(){ document.getElementById('createModal').style.display='flex'; }
+function closeCreate(){ document.getElementById('createModal').style.display='none'; }
+function createPost(){
+  let text=document.getElementById('newPostText').value || 'Hello Homabay! ❤️';
+  let emoji=document.getElementById('newPostEmoji').value.split(' ')[0];
+  let feeling=document.getElementById('newPostFeeling').value;
+  let fullText = feeling ? text + ' - Feeling ' + feeling + ' 😊' : text;
+  posts.unshift({user:'Taphy Samson',ava:'👨‍💻',time:'Just now • 🌍',text:fullText,emoji:emoji,likes:0,liked:false,love:0,comments:[]});
+  document.getElementById('createResult').innerText='✅ Posted! Your friends can see it now!';
+  document.getElementById('newPostText').value='';
+  setTimeout(()=>{ closeCreate(); render(); document.getElementById('createResult').innerText=''; },1000);
+}
+function showNotifications(){
+  document.getElementById('notifBadge').innerText='0';
+  alert('🔔 NOTIFICATIONS:\n\n❤️ Mary liked your photo\n👥 Kevin sent you a friend request\n💬 Brian: "Bro, match leo?"\n🎂 Mary birthday today!\n🏆 Homabay FC won!');
+}
+function showProfile(){
+  alert('👨‍💻 PROFILE: Taphy Samson\n\nFriends: 1,240 | Posts: '+posts.length+' | Photos: 45\n\nBio: Building cool websites in Homabay 🇰🇪\nWorks at TaphyHub | Studied at Taphy High School');
+}
+render();
+</script>
+
+</body>
+</html>
